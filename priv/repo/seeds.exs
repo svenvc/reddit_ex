@@ -12,7 +12,7 @@
 
 svc =
   Reddit.Accounts.get_user_by_email("svc@mac.com") ||
-    Reddit.Accounts.register_user(%{email: "svc@mac.com"})
+    Reddit.Accounts.register_user(%{email: "svc@mac.com"}) |> then(fn {:ok, user} -> user end)
 
 scope = Reddit.Accounts.Scope.for_user(svc)
 
